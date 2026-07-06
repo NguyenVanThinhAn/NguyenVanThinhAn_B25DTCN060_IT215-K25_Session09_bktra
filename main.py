@@ -90,11 +90,11 @@ def add_flight(new_flight: create_flight, request: Request):
 @app.delete("/flights/{flight_id}")
 def delete_flight(flight_id: int,request: Request):
     data_index = None
-    for i,flight in flights_db:
+    for i,flight in enumerate(flights_db):
         if flight["id"] == flight_id:
             data_index = i
     
-    if data_index >= 0:
+    if data_index and data_index >= 0:
         return create_response(
             status.HTTP_200_OK,
             'Hủy chuyến bay thành công!',
